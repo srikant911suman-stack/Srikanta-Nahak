@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.MyApplication" parent="android:Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:windowBackground">@color/civanta_cream</item>
+        <item name="android:colorBackground">@color/civanta_cream</item>
+        <item name="android:statusBarColor">@color/civanta_cream</item>
+        <item name="android:navigationBarColor">@color/civanta_cream</item>
+    </style>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "CIVANTA",
+  "description": "Snake Helpline CIVANTA — 24/7 rapid wildlife rescue dispatch, helpline dialer, live rescue tracking, and snake safety guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,155 @@
+<resources>
+    <string name="app_name">CIVANTA</string>
+    <string name="brand_top_line">SNAKE HELPLINE</string>
+    <string name="brand_bottom_line">CIVANTA</string>
+    <string name="brand_full_title">Snake Helpline CIVANTA</string>
+    <string name="brand_tagline">24/7 RESCUE &amp; REHABILITATION</string>
+    <string name="brand_heritage">EST. 2011 • BRAHMAPUR &amp; GANJAM, ODISHA</string>
+    <string name="brand_portal">snakehelpline.civanta.in</string>
+    <string name="status_rescuers_ready">24/7 Active</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_rescue">Rescue</string>
+    <string name="nav_track">Track</string>
+    <string name="nav_awareness">Awareness</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Home Hero -->
+    <string name="hero_badge_text">EST. 2011 • BRAHMAPUR &amp; ODISHA</string>
+    <string name="hero_headline">Saving lives.\nProtecting wildlife.</string>
+    <string name="hero_subtext">Spotted a snake nearby? Stay calm, maintain 6+ ft distance, and alert CIVANTA for responsible rescue.</string>
+    <string name="cta_emergency_rescue">Emergency Rescue</string>
+    <string name="cta_emergency_rescue_sub">Dispatch nearest certified rescuer now</string>
+    <string name="cta_call_helpline">Call Helpline</string>
+    <string name="helpline_phone_display">+91 79756 70171</string>
+    <string name="helpline_phone_raw">+917975670171</string>
+    <string name="emergency_national_number">112</string>
+    <string name="ambulance_phone_number">108</string>
+    <string name="service_disclosure_note">24/7 telephone guidance available. Physical field dispatch depends on active responder availability.</string>
+
+    <!-- Direct Helpline Sheet -->
+    <string name="helpline_sheet_title">24/7 CIVANTA Direct Helpline</string>
+    <string name="helpline_sheet_subtitle">Speak directly with our wildlife rescue coordinator in Berhampur &amp; Odisha or send your location on WhatsApp.</string>
+    <string name="cta_direct_call">Call +91 79756 70171</string>
+    <string name="cta_whatsapp_helpline">WhatsApp +91 79756 70171</string>
+    <string name="cta_call_112">Emergency Medical / Police (112)</string>
+
+    <!-- Quick Actions -->
+    <string name="section_quick_actions">Quick Actions</string>
+    <string name="quick_submit_title">Submit Rescue</string>
+    <string name="quick_submit_subtitle">Report location &amp; sighting details</string>
+    <string name="quick_track_title">Track Rescue</string>
+    <string name="quick_track_subtitle">Live dispatch &amp; rescuer updates</string>
+    <string name="quick_track_active_badge">ACTIVE</string>
+    <string name="quick_chip_species">Odisha Snake Guide</string>
+    <string name="quick_chip_first_aid">Bite First Aid (112)</string>
+
+    <!-- Active Dispatch Strip -->
+    <string name="active_dispatch_label">ACTIVE RESCUE CASE</string>
+    <string name="active_dispatch_tap">Tap to track timeline</string>
+
+    <!-- Safety Guidance -->
+    <string name="section_safety_guidance">Safety Guidance</string>
+    <string name="action_full_guide">Full Guide</string>
+    <string name="safety_banner_title">Safe Coexistence First</string>
+    <string name="safety_banner_subtitle">Not every snake is venomous. Never harm, trap, or corner a snake.</string>
+    <string name="safety_badge_do">DO</string>
+    <string name="safety_badge_dont">DON\'T</string>
+
+    <string name="safety_tip_1_title">Maintain 6+ ft Safe Distance</string>
+    <string name="safety_tip_1_desc">Step back slowly without sudden movements. Snakes are defensive by nature and only strike when cornered or threatened.</string>
+    <string name="safety_tip_2_title">Keep Visual Watch from Afar</string>
+    <string name="safety_tip_2_desc">Observe where the snake moves from a safe vantage point so the CIVANTA responder can locate and secure it swiftly.</string>
+    <string name="safety_tip_3_title">Secure Children &amp; Pets Indoors</string>
+    <string name="safety_tip_3_desc">If indoors, close the room door gently and seal the bottom gap with a rolled towel while keeping pets and family away.</string>
+    <string name="safety_tip_4_title">Never Catch, Spray, or Harm</string>
+    <string name="safety_tip_4_desc">Never poke, throw objects, spray phenyl/kerosene, or attempt capture. All native Indian snakes are protected under the Wildlife Protection Act, 1972.</string>
+
+    <!-- First Aid Card & Sheet -->
+    <string name="first_aid_card_title">Snakebite Golden-Hour First Aid</string>
+    <string name="first_aid_card_subtitle">Life-saving hospital transport steps &amp; myths to avoid</string>
+    <string name="first_aid_sheet_title">Snakebite First Aid Protocol</string>
+    <string name="first_aid_sheet_subtitle">Call 112 immediately and transport the victim to the nearest district hospital with Anti-Snake Venom (ASV). Do not wait for rescuers.</string>
+    <string name="cta_call_ambulance">Call National Emergency (112)</string>
+
+    <!-- Rescue Screen -->
+    <string name="rescue_screen_title">Emergency Rescue Request</string>
+    <string name="rescue_screen_subtitle">No login required • Direct CIVANTA Control Room Dispatch</string>
+    <string name="rescue_safety_banner">Keep at least 6 ft away while filling this form. Never try to catch or harm the snake.</string>
+    <string name="rescue_section_location">01. Location &amp; Google Maps Pin</string>
+    <string name="rescue_section_contact">02. Contact Details</string>
+    <string name="rescue_section_snake">03. Snake Description &amp; Assessment</string>
+    <string name="rescue_map_tap_hint">Tap anywhere on the map to adjust the rescue pin</string>
+    <string name="rescue_map_key_hint">Add MAPS_API_KEY in AI Studio Secrets for live Google Maps tiles</string>
+    <string name="cta_use_gps">Use My Current GPS Location</string>
+    <string name="cta_fetching_gps">Acquiring GPS Coordinates…</string>
+    <string name="cta_open_google_maps">Open in Maps</string>
+    <string name="field_location_label">House No., Street &amp; Area *</string>
+    <string name="field_location_placeholder">e.g. Nilakantha Nagar 5th Lane, Berhampur</string>
+    <string name="field_landmark_label">Nearby Landmark</string>
+    <string name="field_landmark_placeholder">e.g. Near Shiv Mandir or Main Gate</string>
+    <string name="field_caller_name_label">Your Full Name *</string>
+    <string name="field_caller_name_placeholder">Enter your full name</string>
+    <string name="field_caller_phone_label">Mobile Number *</string>
+    <string name="field_caller_phone_placeholder">10-digit mobile number</string>
+    <string name="field_alt_phone_label">Alternate Contact (Optional)</string>
+    <string name="field_notes_label">Snake Description &amp; Hiding Spot *</string>
+    <string name="field_notes_placeholder">Approx. length, color, markings, or exact room/hiding spot…</string>
+    <string name="label_sighting_zone">Type of Location</string>
+    <string name="label_suspected_species">Suspected Species (If Known)</string>
+    <string name="label_snake_behaviour">Snake Behaviour</string>
+    <string name="label_snake_visible">Snake currently in visual sight</string>
+    <string name="label_safe_photo_title">Sighting Photo (Optional)</string>
+    <string name="label_safe_photo_subtitle">Only attach a photo taken from a safe 6+ ft distance</string>
+    <string name="cta_attach_photo">Attach Photo</string>
+    <string name="cta_remove_photo">Remove</string>
+    <string name="label_urgency">Priority Assessment</string>
+    <string name="label_bite_question">Has anyone been bitten?</string>
+    <string name="bite_yes">Yes — Medical Emergency</string>
+    <string name="bite_no">No Bite</string>
+    <string name="bite_warning_body">Call 112 immediately and transport the victim to the nearest hospital with Anti-Snake Venom (ASV). Do not wait for a rescue team.</string>
+    <string name="cta_dispatch_rescuer">Submit Emergency Rescue Request</string>
+    <string name="validation_name_required">Please enter your full name.</string>
+    <string name="validation_phone_invalid">Enter a valid 10-digit mobile number.</string>
+    <string name="validation_address_required">Please enter your house/street address or tap GPS.</string>
+    <string name="validation_description_required">Briefly describe the snake or where it was spotted.</string>
+    <string name="gps_permission_denied">Location permission denied. Please enter your address manually or tap the map pin.</string>
+    <string name="gps_location_locked">GPS coordinates locked &amp; pin updated.</string>
+    <string name="gps_location_unavailable">Could not acquire GPS fix. Tap the map or type your address manually.</string>
+
+    <!-- Track Screen -->
+    <string name="track_screen_title">Rescue Tracking</string>
+    <string name="track_empty_title">No Active Rescue Request</string>
+    <string name="track_empty_desc">Submit an emergency rescue request to monitor verification, responder assignment, live status updates, and safe habitat release.</string>
+    <string name="cta_start_rescue">Request a Rescue</string>
+    <string name="cta_update_stage">Advance Dispatch Stage</string>
+    <string name="cta_cancel_request">Close Request</string>
+    <string name="status_bar_completed">Completed</string>
+    <string name="status_bar_pending">Pending</string>
+    <string name="status_bar_awaiting_dispatch">Awaiting Rescue Dispatch</string>
+    <string name="cd_rescue_status_bar">Rescue status: %1$d of %2$d stages completed, %3$d pending</string>
+
+    <!-- Awareness Screen -->
+    <string name="awareness_screen_title">Odisha Snake Guide</string>
+    <string name="awareness_screen_subtitle">Identify local species safely from a distance and learn wildlife coexistence.</string>
+
+    <!-- Profile Screen -->
+    <string name="profile_screen_title">Profile &amp; Field Record</string>
+    <string name="profile_mission_title">Snake Helpline CIVANTA</string>
+    <string name="profile_mission_desc">Dedicated to responsible snake rescue, forest rehabilitation, and wildlife conservation in Brahmapur &amp; Ganjam since 2011.</string>
+    <string name="section_emergency_directory">24/7 Emergency Contacts</string>
+    <string name="section_recognitions">Official Recognitions &amp; Field Work</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_civanta_logo">Snake Helpline CIVANTA official emblem</string>
+    <string name="cd_hero_background">Atmospheric forest sanctuary illustration</string>
+    <string name="cd_safety_illustration">Safe courtyard wildlife coexistence illustration</string>
+    <string name="cd_emergency_icon">Emergency rescue alert icon</string>
+    <string name="cd_call_icon">Phone call icon</string>
+    <string name="cd_floating_call_helpline">Call 24/7 CIVANTA Snake Helpline</string>
+    <string name="cd_expand_toggle">Toggle safety tip details</string>
+    <string name="cd_tracking_shortcut">View active rescue tracking</string>
+    <string name="snackbar_dialer_unavailable">Dialer unavailable. Call CIVANTA Helpline: +91 79756 70171</string>
+    <string name="snackbar_whatsapp_unavailable">Unable to open WhatsApp. Call or message +91 79756 70171</string>
+</resources>

@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snake Helpline CIVANTA</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #dce5de;
+    margin: 0;
+  }
+  :root {
+    --forest: #123D32;
+    --green: #167A5B;
+    --mint: #E6F0E9;
+    --cream: #FAF9F5;
+    --red: #C83D3D;
+  }
+  /* Responsive Mobile Frame on Desktop, Full Screen on Mobile */
+  .phone {
+    width: 100%;
+    max-width: 400px;
+    height: 100dvh;
+    max-height: 844px;
+    background: var(--cream);
+    border: 8px solid #182b25;
+    border-radius: 42px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 25px 70px rgba(16, 44, 36, 0.28);
+    display: flex;
+    flex-direction: column;
+  }
+  @media (max-width: 440px) {
+    .phone {
+      max-width: 100%;
+      height: 100dvh;
+      max-height: none;
+      border: 0;
+      border-radius: 0;
+    }
+  }
+  .screen {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 96px;
+    scrollbar-width: none;
+  }
+  .screen::-webkit-scrollbar { display: none; }
+  .status {
+    height: 36px;
+    padding: 8px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--forest);
+    background: var(--cream);
+    flex-shrink: 0;
+  }
+  .nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 78px;
+    background: #ffffff;
+    border-top: 1px solid #e7ece8;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 6px 4px 12px;
+    z-index: 20;
+  }
+  .nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 9px;
+    font-weight: 700;
+    color: #89948d;
+    width: 25%;
+    cursor: pointer;
+    background: none;
+    border: none;
+    transition: color 0.2s, transform 0.15s;
+  }
+  .nav-btn:active { transform: scale(0.94); }
+  .nav-btn.active { color: var(--green); }
+  .nav-icon { font-size: 20px; line-height: 1; }
+  .page {
+    display: none;
+    animation: fade 0.22s ease-out;
+  }
+  .page.active { display: block; }
+  @keyframes fade {
+    from { opacity: 0.3; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .card {
+    background: white;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid #e9ede7;
+    box-shadow: 0 2px 8px rgba(18, 61, 50, 0.03);
+  }
+  .btn {
+    border: 0;
+    border-radius: 13px;
+    padding: 14px 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.2s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dce5de;
+    border-radius: 12px;
+    background: #fff;
+    outline: none;
+    font-size: 13px;
+    color: #1a2e28;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(22, 122, 91, 0.12);
+  }
+  label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #53635a;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .field { margin-bottom: 14px; }
+  .pill {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  .timeline-line {
+    border-left: 2px solid #dce8df;
+    margin-left: 10px;
+    padding-left: 22px;
+  }
+  .timeline-item {
+    position: relative;
+    padding-bottom: 22px;
+  }
+  .timeline-item:last-child { padding-bottom: 4px; }
+  .timeline-item:before {
+    content: "";
+    position: absolute;
+    left: -29px;
+    top: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #167A5B;
+    border: 3px solid #E6F0E9;
+  }
+  .timeline-item.pending:before {
+    background: #fff;
+    border: 2px solid #bdc9c0;
+  }
+  .snake-icon {
+    height: 76px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    background: #E6F0E9;
+  }
+  /* Custom Modal Overlay inside Phone */
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(18, 61, 50, 0.55);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 50;
+    animation: fade 0.18s ease;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  /* Floating Animated Call Button */
+  .fab-call {
+    position: absolute;
+    bottom: 92px;
+    right: 18px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 8px 20px rgba(200, 61, 61, 0.42);
+    z-index: 30;
+    cursor: pointer;
+    border: 2px solid #ffffff;
+    text-decoration: none;
+    animation: fabPulse 2.2s infinite;
+    transition: transform 0.2s ease;
+  }
+  .fab-call:active {
+    transform: scale(0.92);
+  }
+  @keyframes fabPulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(200, 61, 61, 0.65), 0 8px 20px rgba(200, 61, 61, 0.4);
+    }
+    70% {
+      box-shadow: 0 0 0 14px rgba(200, 61, 61, 0), 0 8px 20px rgba(200, 61, 61, 0.4);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(200, 61, 61, 0), 0 8px 20px rgba(200, 61, 61, 0.4);
+    }
+  }
+</style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center sm:p-4">
+
+<div class="phone">
+  <!-- STATUS BAR -->
+  <div class="status">
+    <span id="clock">09:41</span>
+    <span class="tracking-tighter">●●● Wi-Fi ▰</span>
+  </div>
+
+  <!-- MAIN SCROLLABLE SCREEN -->
+  <main class="screen" id="appScreen">
+
+    <!-- 1. HOME PAGE -->
+    <section id="home" class="page active">
+      <header class="px-5 pt-3 pb-4 flex justify-between items-center">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl text-white shadow-sm"
+            style="background:var(--forest)">🐍</div>
+          <div>
+            <h1 class="font-black text-lg leading-none" style="color:var(--forest)">CIVANTA</h1>
+            <p class="text-[9px] font-bold tracking-widest text-gray-500 mt-1">SNAKE HELPLINE</p>
+          </div>
+        </div>
+        <button onclick="showPage('tracking')" aria-label="View Rescue Status"
+          class="relative bg-white border border-gray-100 rounded-full p-2.5 shadow-sm active:scale-95 transition">
+          🔔 <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-red-500"></span>
+        </button>
+      </header>
+
+      <!-- HERO BANNER -->
+      <div class="mx-4 rounded-3xl p-5 text-white relative overflow-hidden shadow-md"
+        style="background:var(--forest)">
+        <div class="absolute -right-2 top-3 text-8xl opacity-10 select-none">🐍</div>
+        <p class="text-[10px] font-bold tracking-wider text-green-300">WELCOME TO CIVANTA · EST. 2011</p>
+        <h2 class="text-2xl font-black mt-1.5 leading-tight">Saving lives.<br>Protecting wildlife.</h2>
+        <p class="text-xs text-green-100 mt-2.5 leading-relaxed opacity-90">
+          Dedicated to responsible snake rescue and wildlife conservation in Brahmapur & Ganjam since 2011.
+        </p>
+        <div class="mt-4 flex items-center gap-2">
+          <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+          <span class="text-[10px] font-semibold text-green-100">Serving Since 2011 · 24/7 Rescue Portal</span>
+        </div>
+      </div>
+
+      <!-- EMERGENCY ACTION -->
+      <div class="mx-4 mt-5">
+        <div class="flex justify-between items-center mb-2.5">
+          <h3 class="font-extrabold text-sm" style="color:var(--forest)">Emergency Assistance</h3>
+          <span class="pill" style="background:#fce8e8;color:var(--red)">PRIORITY</span>
+        </div>
+        <button onclick="showPage('rescue')"
+          class="btn w-full text-white flex justify-between items-center shadow-md"
+          style="background:var(--red)">
+          <span class="flex items-center gap-3">
+            <span class="text-2xl">🚨</span>
+            <span class="text-left">
+              <span class="block text-sm tracking-tight">REQUEST SNAKE RESCUE</span>
+              <span class="block text-[10px] font-medium opacity-85 mt-0.5">Report an immediate sighting</span>
+            </span>
+          </span>
+          <span class="text-xl font-bold">→</span>
+        </button>
+      </div>
+
+      <!-- QUICK SERVICES GRID -->
+      <div class="px-4 mt-5">
+        <h3 class="font-extrabold text-sm mb-2.5" style="color:var(--forest)">Quick Services</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="showPage('rescue')" class="card text-left mb-0 hover:border-green-300 transition">
+            <div class="text-2xl mb-2.5">📍</div>
+            <p class="font-bold text-xs text-gray-900">Report Sighting</p>
+            <p class="text-[10px] text-gray-500 mt-0.5">Submit rescue details</p>
+          </button>
+          <button onclick="showPage('tracking')" class="card text-left mb-0 hover:border-green-300 transition">
+            <div class="text-2xl mb-2.5">🛵</div>
+            <p class="font-bold text-xs text-gray-900">Track Rescue</p>
+            <p class="text-[10px] text-gray-500 mt-0.5">Follow request status</p>
+          </button>
+          <button onclick="showPage('guide')" class="card text-left mb-0 hover:border-green-300 transition">
+            <div class="text-2xl mb-2.5">🐍</div>
+            <p class="font-bold text-xs text-gray-900">Snake Guide</p>
+            <p class="text-[10px] text-gray-500 mt-0.5">Identify local species</p>
+          </button>
+          <button onclick="showPage('work')" class="card text-left mb-0 hover:border-green-300 transition">
+            <div class="text-2xl mb-2.5">📂</div>
+            <p class="font-bold text-xs text-gray-900">Docs & Work</p>
+            <p class="text-[10px] text-gray-500 mt-0.5">Field logs & protocols</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- SAFETY TIP BANNER -->
+      <div class="mx-4 mt-4 card" style="background:var(--mint); border-color:#cde0d3">
+        <div class="flex items-start gap-3">
+          <div class="text-2xl mt-0.5">⚠️</div>
+          <div>
+            <h3 class="font-extrabold text-xs" style="color:var(--forest)">Snake Safety Reminder</h3>
+            <p class="text-[11px] text-gray-700 mt-1 leading-relaxed">
+              Never attempt to catch, touch, or kill a snake. Keep children and pets indoors and observe from a safe distance.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMERGENCY HELPLINE -->
+      <div class="mx-4 mt-4 mb-4">
+        <h3 class="font-extrabold text-sm mb-2.5" style="color:var(--forest)">Emergency Contacts</h3>
+        <div class="card flex justify-between items-center mb-0">
+          <div>
+            <p class="font-bold text-xs text-gray-900">Emergency Medical Services</p>
+            <p class="text-[10px] text-gray-500 mt-0.5">National Emergency Number (India)</p>
+          </div>
+          <a href="tel:112" class="btn text-white text-xs py-2.5 px-4 shadow-sm" style="background:var(--green)">Call 112</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. RESCUE FORM PAGE -->
+    <section id="rescue" class="page">
+      <header class="px-5 pt-4 pb-3">
+        <p class="text-[10px] font-bold tracking-widest" style="color:var(--green)">CIVANTA / RESCUE</p>
+        <h2 class="text-2xl font-black mt-1" style="color:var(--forest)">Request Rescue</h2>
+        <p class="text-xs text-gray-500 mt-1">Provide details to dispatch a trained rescuer.</p>
+      </header>
+
+      <form id="rescueForm" class="px-4">
+        <div class="card">
+          <h3 class="font-extrabold text-sm mb-3.5" style="color:var(--forest)">01. Contact Details</h3>
+          <div class="field">
+            <label for="name">Your Full Name *</label>
+            <input id="name" class="input" required placeholder="Enter your full name">
+          </div>
+          <div class="field">
+            <label for="phone">Mobile Number *</label>
+            <input id="phone" class="input" required type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
+          </div>
+          <div class="field mb-0">
+            <label for="altPhone">Alternate Contact (Optional)</label>
+            <input id="altPhone" class="input" type="tel" maxlength="10" placeholder="Alternate mobile number">
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="font-extrabold text-sm mb-3.5" style="color:var(--forest)">02. Incident Information</h3>
+          <div class="field">
+            <label for="location">Snake Location *</label>
+            <input id="location" class="input" required placeholder="House no., street, landmark">
+          </div>
+          <button type="button" id="gpsBtn" onclick="getLocation()" class="btn w-full mb-4 text-xs flex items-center justify-center gap-2"
+            style="background:var(--mint);color:var(--forest)">
+            <span>📍</span> <span>USE MY CURRENT GPS LOCATION</span>
+          </button>
+          <div class="field">
+            <label for="place">Type of Location *</label>
+            <select id="place" class="input" required>
+              <option value="">Select location type</option>
+              <option>Residential House</option>
+              <option>Garden / Backyard</option>
+              <option>Farm / Agricultural Land</option>
+              <option>Road / Public Area</option>
+              <option>Commercial Building</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="species">Snake Identification (If Known)</label>
+            <select id="species" class="input">
+              <option>Unknown</option>
+              <option>Indian Spectacled Cobra</option>
+              <option>Common Krait</option>
+              <option>Russell's Viper</option>
+              <option>Saw-scaled Viper</option>
+              <option>Indian Rat Snake</option>
+              <option>Indian Rock Python</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="behaviour">Snake Behaviour</label>
+            <select class="input" id="behaviour">
+              <option>Stationary / Coiled</option>
+              <option>Moving</option>
+              <option>Inside the House</option>
+              <option>Hidden / Under Object</option>
+              <option>Unknown</option>
+            </select>
+          </div>
+          <div class="field mb-0">
+            <label for="description">Additional Description</label>
+            <textarea id="description" class="input" rows="2" placeholder="Color, approximate size, exact room..."></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="font-extrabold text-sm mb-2.5" style="color:var(--forest)">03. Emergency Assessment</h3>
+          <label>Has anyone been bitten?</label>
+          <div class="flex gap-5 mb-3 mt-1">
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input type="radio" name="bite" value="Yes" onchange="toggleBiteWarning(true)"> Yes
+            </label>
+            <label class="flex items-center gap-2 text-xs cursor-pointer">
+              <input type="radio" name="bite" value="No" checked onchange="toggleBiteWarning(false)"> No
+            </label>
+          </div>
+          <div id="biteAlertBox" class="rounded-xl p-3 text-[11px] leading-relaxed transition-all"
+            style="background:#fff0ee;color:#9b3838">
+            <b>Medical emergency:</b> If someone has been bitten, call <b>112</b> and seek immediate hospital care. Do not wait for a rescue team.
+          </div>
+        </div>
+
+        <button type="submit" class="btn w-full text-white mb-6 shadow-md" style="background:var(--green)">
+          SUBMIT RESCUE REQUEST →
+        </button>
+      </form>
+    </section>
+
+    <!-- 3. TRACKING PAGE -->
+    <section id="tracking" class="page">
+      <header class="px-5 pt-4 pb-3">
+        <p class="text-[10px] font-bold tracking-widest" style="color:var(--green)">CIVANTA / TRACKING</p>
+        <h2 class="text-2xl font-black mt-1" style="color:var(--forest)">Rescue Tracking</h2>
+        <p class="text-xs text-gray-500 mt-1">Live dispatch & response status.</p>
+      </header>
+
+      <div class="mx-4 card shadow-md" style="background:var(--forest);color:white">
+        <p class="text-[9px] font-bold tracking-wider text-green-300">ACTIVE REQUEST ID</p>
+        <div class="flex justify-between items-center mt-1.5">
+          <h2 class="text-xl font-black tracking-tight" id="trackingId">SHC-2026-001</h2>
+          <span class="pill bg-green-100 text-green-900" id="statusBadge">DEMO</span>
+        </div>
+        <div class="mt-4 pt-3 border-t border-white/15 flex justify-between gap-2">
+          <div class="overflow-hidden">
+            <p class="text-[9px] text-green-200">LOCATION</p>
+            <p class="text-xs font-bold mt-0.5 truncate" id="trackingLocation">Awaiting request</p>
+          </div>
+          <div class="text-right shrink-0">
+            <p class="text-[9px] text-green-200">PRIORITY</p>
+            <p class="text-xs font-bold mt-0.5" id="trackingPriority">Standard</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mx-4 card">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="font-extrabold text-sm" style="color:var(--forest)">Rescue Progress</h3>
+          <button onclick="simulateDispatchStep()" class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-green-50 text-green-800 border border-green-200 active:scale-95">
+            ▶ Simulate Step
+          </button>
+        </div>
+        <div id="timeline" class="timeline-line">
+          <div class="timeline-item">
+            <p class="font-bold text-xs text-gray-900">Request Created</p>
+            <p class="text-[10px] text-gray-500 mt-0.5">Initial sighting report logged</p>
+            <p class="text-[9px] font-bold text-green-700 mt-1.5">DEMO STATUS</p>
+          </div>
+          <div class="timeline-item pending">
+            <p class="font-bold text-xs text-gray-700">Request Verification</p>
+            <p class="text-[10px] text-gray-500 mt-0.5">Awaiting coordinator verification</p>
+          </div>
+          <div class="timeline-item pending">
+            <p class="font-bold text-xs text-gray-700">Rescue Team Assigned</p>
+            <p class="text-[10px] text-gray-500 mt-0.5">Nearest certified rescuer lookup</p>
+          </div>
+          <div class="timeline-item pending">
+            <p class="font-bold text-xs text-gray-700">Rescue Team En Route</p>
+            <p class="text-[10px] text-gray-500 mt-0.5">Awaiting dispatch</p>
+          </div>
+          <div class="timeline-item pending">
+            <p class="font-bold text-xs text-gray-700">Rescue & Safe Release</p>
+            <p class="text-[10px] text-gray-500 mt-0.5">Pending completion</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mx-4 card text-center">
+        <div class="text-2xl mb-1.5">📞</div>
+        <h3 class="font-bold text-sm" style="color:var(--forest)">Need Immediate Help?</h3>
+        <p class="text-[11px] text-gray-500 mt-1">Contact emergency services immediately if there is a medical emergency.</p>
+        <a href="tel:112" class="btn block text-white text-xs mt-3.5 shadow-sm" style="background:var(--red)">CALL 112</a>
+      </div>
+    </section>
+
+    <!-- 4. SNAKE GUIDE PAGE -->
+    <section id="guide" class="page">
+      <header class="px-5 pt-4 pb-3">
+        <p class="text-[10px] font-bold tracking-widest" style="color:var(--green)">CIVANTA / KNOWLEDGE</p>
+        <h2 class="text-2xl font-black mt-1" style="color:var(--forest)">Snake Guide</h2>
+        <p class="text-xs text-gray-500 mt-1">Learn. Understand. Protect wildlife.</p>
+      </header>
+
+      <div class="mx-4">
+        <div class="rounded-2xl p-4 text-white mb-4 shadow-sm" style="background:var(--forest)">
+          <p class="text-[9px] text-green-300 font-bold tracking-wider">WILDLIFE EDUCATION</p>
+          <h3 class="font-black text-base mt-1">Not every snake is venomous.</h3>
+          <p class="text-[11px] text-green-100 mt-1.5 leading-relaxed opacity-90">
+            Tap any species below to learn key identification traits and ecological importance.
+          </p>
+        </div>
+
+        <input id="snakeSearch" class="input mb-3.5" placeholder="🔍 Search species (e.g. Cobra, Krait, Rat Snake)..." oninput="filterSnakes()">
+
+        <div id="snakeList" class="space-y-2.5">
+          <!-- Populated dynamically via JS for interactive detail modal -->
+        </div>
+
+        <div class="card mt-4" style="background:#fff0ee; border-color:#f9d6d2">
+          <h3 class="font-extrabold text-xs" style="color:var(--red)">⚠️ IMPORTANT SAFETY NOTICE</h3>
+          <p class="text-[11px] leading-relaxed mt-1.5 text-gray-700">
+            Never attempt to identify a snake up close or approach it for a photograph. Maintain at least 6 feet of distance.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SAFETY GUIDELINES PAGE -->
+    <section id="safety" class="page">
+      <header class="px-5 pt-4 pb-3 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-bold tracking-widest" style="color:var(--green)">CIVANTA / FIRST AID</p>
+          <h2 class="text-2xl font-black mt-1" style="color:var(--forest)">Safety Guidelines</h2>
+        </div>
+        <button onclick="showPage('home')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-gray-700">
+          ← Back
+        </button>
+      </header>
+      <div class="p-4 pt-2">
+        <div class="card">
+          <h3 class="font-extrabold text-sm mb-2.5" style="color:var(--forest)">If you see a snake</h3>
+          <ol class="text-xs text-gray-700 space-y-2 list-decimal list-inside leading-relaxed">
+            <li>Stay calm and step back slowly without sudden movements.</li>
+            <li>Keep children and domestic pets away from the area.</li>
+            <li>Never try to handle, trap, or kill the snake.</li>
+            <li>Keep a visual watch from a safe distance until rescuers arrive.</li>
+          </ol>
+        </div>
+        <div class="card" style="background:#fff0ee; border-color:#f9d6d2">
+          <h3 class="font-extrabold text-sm" style="color:var(--red)">If someone is bitten</h3>
+          <ul class="text-xs text-gray-800 space-y-1.5 mt-2.5 leading-relaxed">
+            <li>• Move the victim safely away from the snake.</li>
+            <li>• Keep the person calm and completely still to slow venom spread.</li>
+            <li>• Immobilize the bitten limb at or below heart level.</li>
+            <li>• Remove rings, watches, or tight clothing before swelling starts.</li>
+            <li>• Transport immediately to the nearest hospital with anti-venom.</li>
+          </ul>
+          <p class="text-[11px] font-bold mt-3 p-2.5 rounded-xl bg-white/70" style="color:var(--red)">
+            DO NOT cut the wound, suck venom, apply ice, or tie a tight tourniquet.
+          </p>
+          <a href="tel:112" class="btn block text-center text-white text-xs mt-4 shadow-sm" style="background:var(--red)">CALL EMERGENCY 112</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DOCUMENTS & FIELD WORK PAGE -->
+    <section id="work" class="page">
+      <header class="px-5 pt-4 pb-3">
+        <p class="text-[10px] font-bold tracking-widest" style="color:var(--green)">CIVANTA / SINCE 2011</p>
+        <h2 class="text-2xl font-black mt-1" style="color:var(--forest)">Documents & Work</h2>
+        <p class="text-xs text-gray-500 mt-1">15+ years of field rescue logs, press archives & recognitions.</p>
+      </header>
+
+      <div class="mx-4">
+        <!-- IMPACT METRICS BANNER -->
+        <div class="rounded-2xl p-4 text-white mb-4 shadow-sm grid grid-cols-3 gap-2 text-center" style="background:var(--forest)">
+          <div class="p-2 rounded-xl bg-white/10">
+            <p class="text-lg font-black text-green-300">Since 2011</p>
+            <p class="text-[9px] font-semibold uppercase tracking-wider mt-0.5 opacity-90">15+ Yrs Service</p>
+          </div>
+          <div class="p-2 rounded-xl bg-white/10">
+            <p class="text-lg font-black text-green-300">1,420+</p>
+            <p class="text-[9px] font-semibold uppercase tracking-wider mt-0.5 opacity-90">Rescues</p>
+          </div>
+          <div class="p-2 rounded-xl bg-white/10">
+            <p class="text-lg font-black text-green-300">98.4%</p>
+            <p class="text-[9px] font-semibold uppercase tracking-wider mt-0.5 opacity-90">Safe Release</p>
+          </div>
+        </div>
+
+        <!-- OFFICIAL DOCUMENTS SECTION -->
+        <h3 class="font-extrabold text-sm mb-2.5" style="color:var(--forest)">Appreciation Letters & Certificates</h3>
+        <div class="space-y-2.5 mb-5">
+          <div onclick="openDocModal('Biju Pattanaik Homoeopathic Medical College & Hospital', 'Date: 24.08.2019 · Berhampur (Ganjam)\n\nIssued by: Dr. Shyam Sundar Mahapatra (CHMO, I/C Out Patient Department)\n\n\"We are extremely thankful to the brothers of Snake Help Line, Berhampur, who helped us by catching a snake found in our SPM OPD dept today i.e. 24.8.2019, when informed by phone call to them.\"\n\nRescuers Recognized:\n1. Swadhin Kumar Sahu\n2. Srikanta Nahak')"
+            class="card mb-0 flex items-center justify-between cursor-pointer hover:border-green-400 transition active:scale-[0.99]">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background:var(--mint)">🏥</div>
+              <div>
+                <p class="font-bold text-xs text-gray-900">B.P. Homoeopathic Medical College</p>
+                <p class="text-[10px] text-gray-500 mt-0.5">OPD Snake Rescue Appreciation · 24 Aug 2019</p>
+              </div>
+            </div>
+            <span class="pill bg-green-50 text-green-800">VIEW</span>
+          </div>
+
+          <div onclick="openDocModal('Office of Executive Engineer, Ganjam (R&B) Div-I', 'Date: 21.08.2019 · Berhampur\n\nIssued by: Assistant Executive Engineer, G.E. (R&B) Sub-Divn. No. II, BAM\n\n\"Sri Swadhin Kumar Sahu and Sri Srikanta Nahak, Snake Catcher of the Snake Help Line, Berhampur caught a Young Cobra from the premises of the Office of the Executive Engineer, Ganjam (R&B) Division No. I, Berhampur on 21.08.2019. Both catchers are very helpful to us as they reached soon and able to catch the snake very quickly. We appreciate their effort in servicing the society.\"')"
+            class="card mb-0 flex items-center justify-between cursor-pointer hover:border-green-400 transition active:scale-[0.99]">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background:var(--mint)">🏛️</div>
+              <div>
+                <p class="font-bold text-xs text-gray-900">Executive Engineer (R&B) Div-I</p>
+                <p class="text-[10px] text-gray-500 mt-0.5">Young Cobra Rescue Letter · 21 Aug 2019</p>
+              </div>
+            </div>
+            <span class="pill bg-green-50 text-green-800">VIEW</span>
+          </div>
+
+          <div onclick="openDocModal('Brahmapur Municipal Corporation (Ward No. 18)', 'Issued by: Smt. Madhumita Majhi, Corporator, Ward No. 18, Brahmapur Municipal Corporation (Ganjam)\n\n\"I am very happy to know that Sri Srikanta Nahak, S/o Sri Madan Nahak of Sitaram Street, P.S. Bada Bazar, Berhampur, Dist-Ganjam, Odisha, who will now work at People For Animal organisation as a student member, got excellency in rescuing snakes from residential buildings, Govt. offices and other human habituated areas.\"')"
+            class="card mb-0 flex items-center justify-between cursor-pointer hover:border-green-400 transition active:scale-[0.99]">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background:var(--mint)">📜</div>
+              <div>
+                <p class="font-bold text-xs text-gray-900">Brahmapur Municipal Corporation</p>
+                <p class="text-[10px] text-gray-500 mt-0.5">Corporator Recommendation · Ward 18</p>
+              </div>
+            </div>
+            <span class="pill bg-green-50 text-green-800">VIEW</span>
+          </div>
+        </div>
+
+        <!-- RECENT FIELD WORK & PRESS COVERAGE -->
+        <h3 class="font-extrabold text-sm mb-2.5" style="color:var(--forest)">Press Coverage & Field Rescues</h3>
+        <div class="space-y-3 mb-4">
+          <div onclick="openDocModal('ANI Hindi News · 10-Foot King Cobra Rescue', 'Date: 06 Aug 2020 · Shiv Mandir, Brahmapur\n\nReported by ANI (@AHindinews):\n\"A 10-foot King Cobra was reported inside Shiv Mandir in Brahmapur around 10:30 PM. Snake rescuer Srikanta and our team along with Forest Rangers safely rescued the King Cobra and released it back into its natural forest habitat.\"')"
+            class="card mb-0 cursor-pointer hover:border-green-400 transition active:scale-[0.99]">
+            <div class="flex justify-between items-start">
+              <span class="pill" style="background:#fce8e8;color:var(--red)">ANI NATIONAL NEWS</span>
+              <span class="text-[10px] text-gray-400 font-semibold">06 Aug 2020</span>
+            </div>
+            <h4 class="font-extrabold text-xs text-gray-900 mt-2">10-Foot King Cobra Rescued at Shiv Mandir</h4>
+            <p class="text-[11px] text-gray-600 mt-1 leading-relaxed">
+              Joint late-night rescue operation by Srikanta Nahak and Forest Department rangers in Brahmapur, safely relocated to reserve forest.
+            </p>
+          </div>
+
+          <div onclick="openDocModal('15 Baby Cobras Rescued from Well', 'Location: Ganesh Nagar, Lanjipalli, Brahmapur\n\nRescuers: Swadhin Sahu, Sandeep Sethi & Srikanta Nahak\n\n15 juvenile cobras trapped inside a backyard garden well at Prasant Kumar Das\'s residence were rescued after an hour-long effort and released into nearby forest land under Forest Department guidance.')"
+            class="card mb-0 cursor-pointer hover:border-green-400 transition active:scale-[0.99]">
+            <div class="flex justify-between items-start">
+              <span class="pill bg-green-100 text-green-800">TELUGU PRESS · NEWS TODAY</span>
+              <span class="text-[10px] text-gray-400 font-semibold">Lanjipalli</span>
+            </div>
+            <h4 class="font-extrabold text-xs text-gray-900 mt-2">15 Baby Cobras Saved from Garden Well</h4>
+            <p class="text-[11px] text-gray-600 mt-1 leading-relaxed">
+              Swadhin Sahu, Sandeep Sethi, and Srikanta Nahak safely extracted 15 cobra hatchlings from a deep well in Ganesh Nagar.
+            </p>
+          </div>
+
+          <div onclick="openDocModal('7 Snakes Rescued from Locked House', 'Location: Nilakantha Nagar 5th Lane, Brahmapur\n\nRescuers: Swadhin Kumar Sahu & Srikanta Nahak\n\n7 snakes were safely rescued from inside the residence of Krushnachandra Panigrahi after his family returned home, and subsequently released in the forest in consultation with Forest officials.')"
+            class="card mb-0 cursor-pointer hover:border-green-400 transition active:scale-[0.99]">
+            <div class="flex justify-between items-start">
+              <span class="pill" style="background:#e0f2fe;color:#0369a1">ODIA PRESS COVERAGE</span>
+              <span class="text-[10px] text-gray-400 font-semibold">Nilakantha Nagar</span>
+            </div>
+            <h4 class="font-extrabold text-xs text-gray-900 mt-2">7 Snakes Rescued Inside Residence</h4>
+            <p class="text-[11px] text-gray-600 mt-1 leading-relaxed">
+              Coordinated rescue of 7 snakes inside a house in Nilakantha Nagar, Brahmapur, followed by forest rehabilitation.
+            </p>
+          </div>
+
+          <div onclick="openDocModal('4-Foot Indian Rock Python Rescued from Fishing Net', 'Location: Deep Sea Hatchery near Gopalpur Beach, Ganjam\n\nRescuers: Swadhin Kumar Sahu & Srikanta Nahak\n\nA 4-foot Indian Rock Python entangled in a fishing net inside a hatchery near Gopalpur beach was carefully freed without injury and handed over for forest release.')"
+            class="card mb-0 cursor-pointer hover:border-green-400 transition active:scale-[0.99]">
+            <div class="flex justify-between items-start">
+              <span class="pill bg-green-100 text-green-800">WILDLIFE RESCUE</span>
+              <span class="text-[10px] text-gray-400 font-semibold">Gopalpur</span>
+            </div>
+            <h4 class="font-extrabold text-xs text-gray-900 mt-2">Indian Rock Python Freed from Fishing Net</h4>
+            <p class="text-[11px] text-gray-600 mt-1 leading-relaxed">
+              Rescued an entangled 4-foot Rock Python near Gopalpur beach and safely rehabilitated it into protected forest habitat.
+            </p>
+          </div>
+
+          <div onclick="openDocModal('Cobra Rescue at Ganapati Nagar', 'Location: Ganapati Nagar, Brahmapur\n\nRescuer: Srikanta Nahak\n\nFeatured in local Odia daily newspaper showing Srikanta Nahak safely rescuing a spectacled cobra from Ganapati Nagar using proper rescue hooks and safety gear.')"
+            class="card mb-0 cursor-pointer hover:border-green-400 transition active:scale-[0.99]">
+            <div class="flex justify-between items-start">
+              <span class="pill" style="background:#e0f2fe;color:#0369a1">ODIA PRESS COVERAGE</span>
+              <span class="text-[10px] text-gray-400 font-semibold">Ganapati Nagar</span>
+            </div>
+            <h4 class="font-extrabold text-xs text-gray-900 mt-2">Spectacled Cobra Rescue in Ganapati Nagar</h4>
+            <p class="text-[11px] text-gray-600 mt-1 leading-relaxed">
+              Documented field rescue of a cobra from a residential colony in Ganapati Nagar by Srikanta Nahak.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING ANIMATED CALL BUTTON -->
+  <button onclick="openEmergencyCallModal()" aria-label="Emergency Call Helpline" class="fab-call" title="Call Helpline">
+    📞
+  </button>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="nav">
+    <button class="nav-btn active" data-page="home" onclick="showPage('home')">
+      <span class="nav-icon">⌂</span><span>HOME</span>
+    </button>
+    <button class="nav-btn" data-page="rescue" onclick="showPage('rescue')">
+      <span class="nav-icon">＋</span><span>RESCUE</span>
+    </button>
+    <button class="nav-btn" data-page="tracking" onclick="showPage('tracking')">
+      <span class="nav-icon">◷</span><span>TRACKING</span>
+    </button>
+    <button class="nav-btn" data-page="guide" onclick="showPage('guide')">
+      <span class="nav-icon">♧</span><span>GUIDE</span>
+    </button>
+    <button class="nav-btn" data-page="work" onclick="showPage('work')">
+      <span class="nav-icon">▤</span><span>WORK</span>
+    </button>
+  </nav>
+
+  <!-- CUSTOM MODAL DIALOG (Replaces browser alert) -->
+  <div id="customModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-white rounded-3xl p-5 w-full max-w-[330px] shadow-2xl border border-gray-100">
+      <div class="flex justify-between items-start mb-2">
+        <span id="modalBadge" class="pill bg-green-100 text-green-800">NOTICE</span>
+        <button onclick="closeModal()" class="text-gray-400 hover:text-gray-700 font-bold text-lg leading-none">×</button>
+      </div>
+      <h3 id="modalTitle" class="font-black text-base mt-1" style="color:var(--forest)">Notification</h3>
+      <p id="modalBody" class="text-xs text-gray-600 mt-2 leading-relaxed whitespace-pre-line"></p>
+      <div id="modalActions" class="mt-4 flex flex-col gap-2">
+        <button onclick="closeModal()" class="btn w-full text-white text-xs" style="background:var(--forest)">
+          GOT IT
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Species Knowledge Base
+const SNAKE_DATA = [
+  {
+    name: "Indian Spectacled Cobra",
+    scientific: "Naja naja",
+    venomous: true,
+    tag: "VENOMOUS",
+    summary: "Medical emergency risk · Iconic hood mark",
+    details: "Recognizable by the spectacle-shaped mark on the back of its expanded hood. Primarily active at dusk and dawn. Venom is neurotoxic; requires immediate hospital anti-venom if bitten."
+  },
+  {
+    name: "Common Krait",
+    scientific: "Bungarus caeruleus",
+    venomous: true,
+    tag: "VENOMOUS",
+    summary: "Nocturnal · Glossy black with white bands",
+    details: "Slender, glossy black or bluish-black snake with thin paired white crossbars. Strictly nocturnal and often enters warm homes at night. Bites may initially feel painless—seek immediate hospital care."
+  },
+  {
+    name: "Russell's Viper",
+    scientific: "Daboia russelii",
+    venomous: true,
+    tag: "VENOMOUS",
+    summary: "Medical emergency risk · Loud hissing warning",
+    details: "Heavy-bodied tan or brown snake with three longitudinal rows of dark brown oval spots bordered in black and white. Produces a loud, distinct hiss when disturbed."
+  },
+  {
+    name: "Saw-scaled Viper",
+    scientific: "Echis carinatus",
+    venomous: true,
+    tag: "VENOMOUS",
+    summary: "Small size · Rough keeled scales",
+    details: "Small, stout viper with a pear-shaped head and rough scales that make a sizzling sound when rubbed together in a defensive coil."
+  },
+  {
+    name: "Indian Rat Snake",
+    scientific: "Ptyas mucosa",
+    venomous: false,
+    tag: "NON-VENOMOUS",
+    summary: "Rodent control · Fast-moving",
+    details: "Large, agile, non-venomous snake often mistaken for a cobra. Plays a vital ecological role by controlling agricultural rodent populations. Completely harmless to humans."
+  },
+  {
+    name: "Indian Rock Python",
+    scientific: "Python molurus",
+    venomous: false,
+    tag: "NON-VENOMOUS",
+    summary: "Protected wildlife · Constrictor",
+    details: "Large, heavy-bodied non-venomous constrictor protected under Schedule I of the Wildlife Protection Act. Moves slowly and relies on camouflage."
+  }
+];
+
+let currentRequest = null;
+let simulationStep = 0;
+
+// Custom Modal Helpers (Never uses alert())
+function showModal({ title, body, badge = "NOTICE", badgeStyle = "background:#e4f4e9;color:#167A5B", actionHtml = null }) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').textContent = body;
+  const badgeEl = document.getElementById('modalBadge');
+  badgeEl.textContent = badge;
+  badgeEl.setAttribute('style', badgeStyle);
+
+  const actionsContainer = document.getElementById('modalActions');
+  if (actionHtml) {
+    actionsContainer.innerHTML = actionHtml;
+  } else {
+    actionsContainer.innerHTML = `
+      <button onclick="closeModal()" class="btn w-full text-white text-xs" style="background:var(--forest)">
+        GOT IT
+      </button>
+    `;
+  }
+
+  document.getElementById('customModal').classList.add('open');
+}
+
+function openDocModal(title, content) {
+  showModal({
+    title: title,
+    body: content,
+    badge: "DOCUMENT",
+    badgeStyle: "background:#e4f4e9;color:#167A5B"
+  });
+}
+
+function openEmergencyCallModal() {
+  showModal({
+    title: "24/7 CIVANTA Helpline",
+    body: "Need urgent snake rescue dispatch? Call or message our rescue coordinator directly at +91 79756 70171.",
+    badge: "DIRECT CONTACT",
+    badgeStyle: "background:#e4f4e9;color:#167A5B",
+    actionHtml: `
+      <a href="tel:+917975670171" class="btn w-full text-center text-white text-xs block shadow-sm" style="background:var(--forest)">
+        📞 CALL 79756 70171
+      </a>
+      <a href="https://wa.me/917975670171?text=Hello%20CIVANTA%20Snake%20Helpline%2C%20I%20need%20urgent%20snake%20rescue%20assistance." target="_blank" rel="noopener noreferrer" class="btn w-full text-center text-white text-xs block shadow-sm" style="background:#25D366">
+        💬 WHATSAPP 79756 70171
+      </a>
+      <button onclick="closeModal()" class="btn w-full text-gray-600 bg-gray-100 text-xs">
+        CANCEL
+      </button>
+    `
+  });
+}
+
+function closeModal() {
+  document.getElementById('customModal').classList.remove('open');
+}
+
+function closeModalOnBackdrop(e) {
+  if (e.target.id === 'customModal') closeModal();
+}
+
+// Navigation Controller
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById(page);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.page === page);
+  });
+
+  document.getElementById('appScreen').scrollTop = 0;
+}
+
+// Live Status Clock
+function updateClock() {
+  document.getElementById('clock').textContent =
+    new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+}
+updateClock();
+setInterval(updateClock, 15000);
+
+// Toggle Bite Emergency Alert Highlight
+function toggleBiteWarning(isBitten) {
+  const box = document.getElementById('biteAlertBox');
+  if (isBitten) {
+    box.style.background = '#C83D3D';
+    box.style.color = '#ffffff';
+  } else {
+    box.style.background = '#fff0ee';
+    box.style.color = '#9b3838';
+  }
+}
+
+// GPS Geolocation Fetch
+function getLocation() {
+  const field = document.getElementById('location');
+  const btn = document.getElementById('gpsBtn');
+
+  if (!navigator.geolocation) {
+    showModal({
+      title: "GPS Unavailable",
+      body: "Geolocation is not supported by your browser. Please type your address or landmark manually.",
+      badge: "LOCATION",
+      badgeStyle: "background:#fce8e8;color:#C83D3D"
+    });
+    return;
+  }
+
+  btn.disabled = true;
+  field.value = 'Fetching GPS coordinates...';
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      btn.disabled = false;
+      field.value = `GPS: ${position.coords.latitude.toFixed(5)}, ${position.coords.longitude.toFixed(5)}`;
+    },
+    () => {
+      btn.disabled = false;
+      field.value = '';
+      showModal({
+        title: "Location Permission Needed",
+        body: "Unable to access GPS automatically. Please enter your house number, street, or nearby landmark manually.",
+        badge: "MANUAL ENTRY",
+        badgeStyle: "background:#fce8e8;color:#C83D3D"
+      });
+    },
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
+}
+
+// Render Timeline Steps
+function renderTimeline(stepIndex, timestamp) {
+  const steps = [
+    { title: "Request Created", desc: timestamp || "Initial report received", tag: "LOGGED" },
+    { title: "Request Verification", desc: "Coordinator verified location & species details", tag: "VERIFIED" },
+    { title: "Rescue Team Assigned", desc: "Certified rescuer R. Mohanty assigned", tag: "ASSIGNED" },
+    { title: "Rescue Team En Route", desc: "Rescuer is traveling to your location (ETA ~15 mins)", tag: "DISPATCHED" },
+    { title: "Rescue & Safe Release", desc: "Snake safely rescued for forest relocation", tag: "COMPLETED" }
+  ];
+
+  const html = steps.map((s, idx) => {
+    const isDone = idx <= stepIndex;
+    return `
+      <div class="timeline-item ${isDone ? '' : 'pending'}">
+        <p class="font-bold text-xs ${isDone ? 'text-gray-900' : 'text-gray-600'}">${s.title}</p>
+        <p class="text-[10px] text-gray-500 mt-0.5">${s.desc}</p>
+        ${isDone ? `<p class="text-[9px] font-bold text-green-700 mt-1">${s.tag}</p>` : ''}
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('timeline').innerHTML = html;
+
+  const badgeLabels = ["SUBMITTED", "VERIFIED", "ASSIGNED", "EN ROUTE", "COMPLETED"];
+  document.getElementById('statusBadge').textContent = badgeLabels[stepIndex] || "SUBMITTED";
+}
+
+function simulateDispatchStep() {
+  simulationStep = (simulationStep + 1) % 5;
+  const dateStr = currentRequest ? currentRequest.date : new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  renderTimeline(simulationStep, dateStr);
+}
+
+// Form Submission Handler
+document.getElementById('rescueForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const id = 'SHC-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+  const biteStatus = document.querySelector('input[name="bite"]:checked').value;
+
+  const request = {
+    id,
+    name: document.getElementById('name').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    location: document.getElementById('location').value.trim(),
+    place: document.getElementById('place').value,
+    species: document.getElementById('species').value,
+    behaviour: document.getElementById('behaviour').value,
+    description: document.getElementById('description').value.trim(),
+    bite: biteStatus,
+    date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  };
+
+  currentRequest = request;
+  simulationStep = 0;
+
+  try {
+    localStorage.setItem('civanta_rescue_demo', JSON.stringify(request));
+  } catch (err) {}
+
+  document.getElementById('trackingId').textContent = id;
+  document.getElementById('trackingLocation').textContent = request.location;
+  document.getElementById('trackingPriority').textContent = biteStatus === 'Yes' ? 'CRITICAL (112)' : 'High Priority';
+  renderTimeline(0, request.date);
+
+  showPage('tracking');
+
+  showModal({
+    title: "Rescue Request Logged",
+    body: `Request ID: ${id}\nLocation: ${request.location}\n\nNote: This is an interactive prototype storing your report locally. In a real emergency, also call 112.`,
+    badge: "CONFIRMED"
+  });
+});
+
+// Render Snake Guide Cards
+function renderSnakes() {
+  const container = document.getElementById('snakeList');
+  container.innerHTML = SNAKE_DATA.map((snake, index) => {
+    const pillStyle = snake.venomous
+      ? 'background:#fce8e8;color:var(--red)'
+      : 'background:#e4f4e9;color:#167A5B';
+
+    return `
+      <div onclick="openSnakeDetail(${index})" class="card snake-card cursor-pointer hover:border-green-400 transition active:scale-[0.99]">
+        <div class="flex gap-3 items-center">
+          <div class="snake-icon w-20 shrink-0">🐍</div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-extrabold text-xs text-gray-900 truncate">${snake.name}</h3>
+            <span class="pill inline-block mt-1.5" style="${pillStyle}">${snake.tag}</span>
+            <p class="text-[10px] text-gray-500 mt-1.5 truncate"><i>${snake.scientific}</i> · ${snake.summary}</p>
+          </div>
+          <span class="text-gray-400 text-sm font-bold pr-1">›</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openSnakeDetail(index) {
+  const snake = SNAKE_DATA[index];
+  if (!snake) return;
+  showModal({
+    title: `${snake.name} (${snake.scientific})`,
+    body: snake.details,
+    badge: snake.tag,
+    badgeStyle: snake.venomous
+      ? "background:#fce8e8;color:#C83D3D"
+      : "background:#e4f4e9;color:#167A5B"
+  });
+}
+
+function filterSnakes() {
+  const query = document.getElementById('snakeSearch').value.toLowerCase();
+  document.querySelectorAll('.snake-card').forEach(card => {
+    card.style.display = card.textContent.toLowerCase().includes(query) ? 'block' : 'none';
+  });
+}
+
+// Initialize App State
+window.addEventListener('DOMContentLoaded', () => {
+  renderSnakes();
+  try {
+    const saved = localStorage.getItem('civanta_rescue_demo');
+    if (saved) {
+      const r = JSON.parse(saved);
+      currentRequest = r;
+      document.getElementById('trackingId').textContent = r.id;
+      document.getElementById('trackingLocation').textContent = r.location;
+      document.getElementById('trackingPriority').textContent = r.bite === 'Yes' ? 'CRITICAL (112)' : 'High Priority';
+      renderTimeline(0, r.date);
+    }
+  } catch (e) {}
+});
+</script>
+</body>
+</html>
